@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Treatment Plant Simulation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Water & Wastewater Treatment Simulation</h1>
+
+    <div id="simulation-container">
+        <!-- Stages Container -->
+        <div id="stages-container">
+
+            <!-- Stage 1: Polluted Water Collection -->
+            <div class="stage active-stage" id="stage-collection">
+                <h2>1. Polluted Water Collection</h2>
+                <p>Raw wastewater (influent) is collected. It contains various impurities.</p>
+                <div class="beaker-area">
+                    <div class="beaker" id="beaker-collection">
+                        <div class="water" id="water-collection">
+                            <div class="particle pollutant"></div>
+                            <div class="particle pollutant"></div>
+                            <div class="particle pollutant large"></div>
+                            <div class="particle pollutant"></div>
+                            <div class="particle pollutant large"></div>
+                        </div>
+                        <div class="label">Influent</div>
+                    </div>
+                </div>
+                <p>Observe the initial state: Turbid, colored, potential smell.</p>
+            </div>
+
+            <!-- Stage 2: Coagulation -->
+            <div class="stage" id="stage-coagulation">
+                <h2>2. Coagulation</h2>
+                <p>Chemicals (like Alum) are added to cause small particles to clump together (flocculation).</p>
+                <div class="beaker-area">
+                     <div class="beaker" id="beaker-coagulation">
+                        <div class="water" id="water-coagulation">
+                             <!-- Particles will be added dynamically -->
+                        </div>
+                        <div class="label">Coagulation Tank</div>
+                    </div>
+                    <div class="controls">
+                         <button id="add-alum-btn">Add Alum (Click)</button>
+                         <p id="coagulation-status">Waiting to add coagulant...</p>
+                    </div>
+                </div>
+                 <p>Click 'Add Alum'. Watch as 'floc' particles form.</p>
+            </div>
+
+            <!-- Stage 3: Sedimentation -->
+            <div class="stage" id="stage-sedimentation">
+                <h2>3. Sedimentation</h2>
+                <p>The water sits, allowing the heavier floc particles to settle to the bottom as sludge.</p>
+                 <div class="beaker-area">
+                    <div class="beaker" id="beaker-sedimentation">
+                        <div class="water" id="water-sedimentation">
+                            <!-- Floc particles will settle -->
+                        </div>
+                        <div class="sludge" id="sludge-layer"></div>
+                        <div class="label">Sedimentation Tank</div>
+                    </div>
+                     <div class="controls">
+                        <p id="sedimentation-status">Floc is settling...</p>
+                     </div>
+                </div>
+                <p>Observe the floc sinking over a short period.</p>
+            </div>
+
+            <!-- Stage 4: Filtration -->
+            <div class="stage" id="stage-filtration">
+                <h2>4. Filtration</h2>
+                <p>Water passes through layers of sand, gravel, and activated carbon to remove remaining suspended particles and some dissolved substances.</p>
+                <div class="filter-area">
+                    <div class="filter-column">
+                        <div class="water-above-filter" id="water-above-filter"></div>
+                        <div class="filter-layer sand">Sand</div>
+                        <div class="filter-layer gravel">Gravel</div>
+                        <div class="filter-layer carbon">Activated Carbon</div>
+                    </div>
+                    <div class="beaker collected-water" id="beaker-filtration">
+                         <div class="water" id="water-filtration"></div>
+                         <div class="label">Filtered Water</div>
+                    </div>
+                </div>
+                <div class="controls">
+                    <button id="start-filtration-btn">Start Filtration</button>
+                    <p id="filtration-status">Ready to filter.</p>
+                </div>
+            </div>
+
+            <!-- Stage 5: Nitrate Testing -->
+            <div class="stage" id="stage-nitrate-test">
+                <h2>5. Nitrate Testing</h2>
+                <p>High nitrate levels can be harmful (e.g., Blue Baby Syndrome). We test the treated water.</p>
+                <div class="test-area">
+                    <div class="test-tube">
+                        <div class="water" id="water-test"></div>
+                        <div class="test-strip" id="nitrate-test-strip">
+                            <div class="indicator" id="nitrate-indicator"></div>
+                        </div>
+                         <div class="label">Water Sample</div>
+                    </div>
+                     <div class="controls">
+                         <button id="run-test-btn">Run Nitrate Test</button>
+                         <p id="nitrate-result">Result: --- ppm</p>
+                         <p class="info">Acceptable levels are typically below 10 ppm (mg/L).</p>
+                    </div>
+                </div>
+            </div>
+
+             <!-- Stage 6: (Optional) Disinfection - Info Only -->
+            <div class="stage" id="stage-disinfection">
+                <h2>6. Disinfection (Optional Info)</h2>
+                <p>Pathogens (bacteria, viruses) are killed, often using chlorine or UV light, making the water safe to drink (effluent).</p>
+                 <div class="beaker-area">
+                    <div class="beaker" id="beaker-disinfection">
+                        <div class="water" id="water-disinfection">
+                           <!-- Cleanest water visual -->
+                        </div>
+                        <div class="label">Disinfected Water (Effluent)</div>
+                    </div>
+                </div>
+                <p>This simulation focuses on physical/chemical removal up to nitrate testing.</p>
+            </div>
+
+        </div><!-- End Stages Container -->
+
+        <!-- Control Panel -->
+        <div id="control-panel">
+            <h3>Controls & Info</h3>
+            <p>Current Stage: <span id="current-stage-name">Polluted Water Collection</span></p>
+            <div id="water-quality-display">
+                <h4>Water Quality:</h4>
+                <p>Turbidity: <span id="quality-turbidity">High</span></p>
+                <p>Color: <span id="quality-color">Brownish</span></p>
+                <p>Smell: <span id="quality-smell">Present</span></p>
+                <p>Nitrate: <span id="quality-nitrate">Untested</span></p>
+            </div>
+            <button id="prev-stage-btn" disabled>Previous Stage</button>
+            <button id="next-stage-btn">Next Stage</button>
+            <button id="reset-btn">Reset Simulation</button>
+        </div>
+
+        <!-- Data Table Area -->
+        <div id="data-table-area">
+             <h3>Data Table (Similar to Table 8)</h3>
+             <table>
+                 <thead>
+                     <tr>
+                         <th>Parameter</th>
+                         <th>Before Treatment (Influent)</th>
+                         <th>After Filtration</th>
+                         <th>Nitrate Test Result</th>
+                     </tr>
+                 </thead>
+                 <tbody>
+                     <tr>
+                         <td>Turbidity</td>
+                         <td id="data-turbidity-before">High</td>
+                         <td id="data-turbidity-after">---</td>
+                         <td>N/A</td>
+                     </tr>
+                      <tr>
+                         <td>Color</td>
+                         <td id="data-color-before">Brownish</td>
+                         <td id="data-color-after">---</td>
+                         <td>N/A</td>
+                     </tr>
+                      <tr>
+                         <td>Smell</td>
+                         <td id="data-smell-before">Present</td>
+                         <td id="data-smell-after">---</td>
+                         <td>N/A</td>
+                     </tr>
+                     <tr>
+                         <td>Nitrate (ppm)</td>
+                         <td id="data-nitrate-before">Unknown</td>
+                         <td>N/A</td>
+                         <td id="data-nitrate-result">---</td>
+                     </tr>
+                 </tbody>
+             </table>
+        </div>
+
+    </div> <!-- End Simulation Container -->
+
+    <div id="how-to-use">
+        <h3>How to Use This Simulation</h3>
+        <p>This simulation guides you through the basic steps of a water treatment plant. Follow these instructions to learn about each stage:</p>
+        <ol>
+            <li><strong>Navigate Stages:</strong> Use the "Next Stage" and "Previous Stage" buttons in the Control Panel to move between different treatment processes.</li>
+            <li><strong>Observe Water Quality:</strong> The "Water Quality" panel will update with information about turbidity, color, smell, and nitrate levels as you progress.</li>
+            <li><strong>Perform Actions:</strong> Some stages require you to click a button to initiate a process (e.g., "Add Alum" for Coagulation, "Start Filtration" for Filtration, "Run Nitrate Test" for testing). These buttons will be active when an action is required.</li>
+            <li><strong>Watch Visual Changes:</strong> Pay close attention to the beakers and filter columns. You'll see visual representations of particles clumping, settling, and water becoming clearer.</li>
+            <li><strong>Check Data Table:</strong> The "Data Table" at the bottom tracks key parameters (Turbidity, Color, Smell, Nitrate) before and after certain treatment stages, mimicking real-world laboratory results.</li>
+            <li><strong>Reset and Re-run:</strong> You can click the "Reset Simulation" button at any time to return to the beginning and restart the entire process.</li>
+            <li><strong>Read Stage Descriptions:</strong> Each stage provides a brief explanation of the process and what to observe.</li>
+        </ol>
+        <p>Enjoy learning about how water is treated to become safe and clean!</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
